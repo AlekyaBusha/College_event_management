@@ -1,0 +1,17 @@
+<tr>
+    <th>Name</th>
+    <th>Roll Number</th>
+    <th>Email</th>
+    <th>Department</th>
+    <th>Year</th>
+</tr>
+
+{% for p in participants %}
+<tr>
+    <td>{{ p[0] }}</td>
+    <td>{{ p[1] }}</td>
+    <td>{{ p[2] }}</td>
+    <td>{{ p[3] }}</td>
+    <td>{{ p[4] }}</td>
+</tr>
+{% endfor %}

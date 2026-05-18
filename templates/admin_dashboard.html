@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h2>Admin Dashboard</h2>
+        <a href="/logout" class="btn">Logout</a>
+
+        <h3>Events</h3>
+        <table border="1" cellpadding="10" cellspacing="0" width="100%">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Venue</th>
+                <th>Description</th>
+            </tr>
+            {% for event in events %}
+            <tr>
+                <td>{{ event.id }}</td>
+                <td>{{ event.name }}</td>
+                <td>{{ event.category }}</td>
+                <td>{{ event.date }}</td>
+                <td>{{ event.venue }}</td>
+                <td>{{ event.description }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+
+        <br><br>
+
+        <h3>Registrations</h3>
+        <table border="1" cellpadding="10" cellspacing="0" width="100%">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Roll No</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Section</th>
+                <th>Event ID</th>
+            </tr>
+            {% for reg in registrations %}
+            <tr>
+                <td>{{ reg.id }}</td>
+                <td>{{ reg.name }}</td>
+                <td>{{ reg.email }}</td>
+                <td>{{ reg.rollno }}</td>
+                <td>{{ reg.department }}</td>
+                <td>{{ reg.year }}</td>
+                <td>{{ reg.section }}</td>
+                <td>{{ reg.event_id }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+</body>
+</html>

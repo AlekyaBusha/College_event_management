@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ fest.name }} – {{ college }}</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --tech:#00d4ff; --cult:#ff6b9d; --sport:#ff9500;
+  --dark:#07080d; --card:#0f1018; --card2:#13151f;
+  --border:rgba(255,255,255,0.07);
+  --text:#eef0f8; --muted:#7a7f9a;
+  --success:#00c864; --warn:#f59e0b; --danger:#ff5555;
+}
+body{background:var(--dark);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* grid background */
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:50px 50px;pointer-events:none;z-index:0}
+
+/* ── NAVBAR ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+  background:rgba(7,8,13,0.9);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--tech),var(--cult));
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.nav-college{font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;
+  color:var(--text);letter-spacing:0.03em;line-height:1.2}
+.nav-college span{display:block;font-size:0.65rem;font-weight:500;
+  color:var(--muted);letter-spacing:0.15em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{display:flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:0.04em;
+  color:var(--muted);transition:all 0.2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.admin-btn{display:flex;align-items:center;gap:6px;padding:8px 18px;border-radius:8px;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:all 0.2s;letter-spacing:0.04em}
+.admin-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.15)}
+
+/* ── FLASH MESSAGES ── */
+.flash-wrap{max-width:920px;margin:24px auto 0;padding:0 24px;position:relative;z-index:1}
+.flash{display:flex;align-items:flex-start;gap:14px;padding:14px 18px;
+  border-radius:10px;margin-bottom:10px;border:1px solid;
+  animation:popIn .3s ease}
+@keyframes popIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+.flash-icon{font-size:20px;flex-shrink:0;margin-top:1px}
+.flash-text{flex:1}
+.flash-text strong{display:block;font-size:14px;font-weight:700;margin-bottom:2px}
+.flash-text p{margin:0;font-size:13px;line-height:1.5;opacity:.85}
+.flash-x{background:none;border:none;cursor:pointer;color:inherit;opacity:.4;font-size:16px;flex-shrink:0;padding:0}
+.flash-x:hover{opacity:1}
+.flash-success {background:rgba(0,200,100,0.1); color:#00c864; border-color:rgba(0,200,100,0.25)}
+.flash-duplicate{background:rgba(245,158,11,0.1);color:#f59e0b; border-color:rgba(245,158,11,0.25)}
+.flash-closed  {background:rgba(255,85,85,0.1);  color:#ff5555; border-color:rgba(255,85,85,0.25)}
+.flash-error   {background:rgba(255,85,85,0.1);  color:#ff5555; border-color:rgba(255,85,85,0.25)}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:1;padding:44px 40px 36px;
+  border-bottom:1px solid var(--border)}
+.hero-inner{max-width:920px;margin:0 auto;display:flex;align-items:flex-start;gap:22px}
+.hero-emoji{font-size:58px;line-height:1;flex-shrink:0;margin-top:4px}
+.hero-eyebrow{font-size:0.65rem;letter-spacing:0.4em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:8px}
+.hero-title{font-family:'Rajdhani',sans-serif;font-size:2.8rem;font-weight:700;
+  letter-spacing:0.04em;line-height:1;margin-bottom:8px}
+.hero-tagline{font-size:0.75rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:12px}
+.hero-desc{font-size:0.9rem;color:rgba(238,240,248,0.6);line-height:1.75;max-width:640px}
+
+/* ── MAIN CONTENT ── */
+.main{max-width:920px;margin:36px auto 80px;padding:0 24px;position:relative;z-index:1}
+.sec-title{font-family:'Rajdhani',sans-serif;font-size:1.4rem;font-weight:700;
+  letter-spacing:0.08em;text-transform:uppercase;color:var(--text);
+  margin-bottom:24px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+
+/* ── EVENT CARD ── */
+.ecard{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;margin-bottom:24px;
+  transition:border-color .25s,box-shadow .25s;
+  animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.ecard:nth-child(1){animation-delay:.06s}
+.ecard:nth-child(2){animation-delay:.12s}
+.ecard:nth-child(3){animation-delay:.18s}
+.ecard:nth-child(4){animation-delay:.24s}
+.ecard:nth-child(5){animation-delay:.30s}
+.ecard:hover{box-shadow:0 8px 32px rgba(0,0,0,0.4)}
+.ecard-dim{opacity:.6}
+
+/* coloured top strip */
+.ecard-strip{
+  display:flex;align-items:center;gap:14px;padding:13px 22px;
+  background:rgba(255,255,255,0.03);border-bottom:1px solid var(--border)}
+.strip-num{
+  width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:13px;flex-shrink:0;
+  background:rgba(0,0,0,0.3)}
+.strip-name{font-family:'Rajdhani',sans-serif;font-size:1.3rem;font-weight:700;
+  letter-spacing:0.04em;flex:1}
+.strip-right{display:flex;align-items:center;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.prize-chip{font-size:12px;font-weight:700;padding:4px 12px;border-radius:20px;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:var(--text)}
+.badge-open{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;letter-spacing:.04em;
+  background:rgba(0,200,100,0.12);color:var(--success);border:1px solid rgba(0,200,100,0.25)}
+.badge-closed{font-size:11px;font-weight:700;padding:4px 11px;border-radius:20px;letter-spacing:.04em;
+  background:rgba(255,85,85,0.12);color:var(--danger);border:1px solid rgba(255,85,85,0.25)}
+
+/* card body */
+.ecard-body{padding:20px 24px 24px}
+.ecard-desc{font-size:0.875rem;color:rgba(238,240,248,0.6);line-height:1.75;margin-bottom:16px}
+
+/* meta pills */
+.meta-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.meta-pill{font-size:12px;padding:5px 13px;border-radius:7px;font-weight:600;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--muted)}
+
+/* open/closed status line */
+.reg-status{display:inline-block;padding:7px 16px;border-radius:8px;
+  font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:18px}
+.open-status {background:rgba(0,200,100,0.1); color:var(--success);border:1px solid rgba(0,200,100,0.2)}
+.closed-status{background:rgba(255,85,85,0.1); color:var(--danger); border:1px solid rgba(255,85,85,0.2)}
+
+/* ── REGISTER BUTTON ── */
+.reg-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 26px;border:none;border-radius:9px;
+  font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;
+  cursor:pointer;letter-spacing:.06em;text-transform:uppercase;
+  transition:opacity .2s,transform .15s;color:#fff}
+.reg-btn:hover{opacity:.85;transform:translateY(-2px)}
+.reg-btn:active{transform:translateY(0)}
+
+/* ── FORM BOX ── */
+.reg-form-box{
+  display:none;
+  margin-top:20px;
+  background:var(--card2);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:24px 26px;
+  animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+
+.form-title{font-family:'Rajdhani',sans-serif;font-size:1rem;font-weight:700;
+  letter-spacing:.12em;text-transform:uppercase;color:var(--text);margin-bottom:20px;
+  padding-bottom:12px;border-bottom:1px solid var(--border)}
+
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+
+.fg{margin-bottom:16px}
+.fg label{display:block;font-size:10px;font-weight:700;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--muted);margin-bottom:7px}
+
+.fg input[type="text"],
+.fg input[type="email"]{
+  width:100%;padding:10px 14px;
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:8px;
+  font-size:14px;font-family:'Nunito',sans-serif;
+  color:var(--text);outline:none;
+  transition:border .2s,background .2s}
+.fg input[type="text"]:focus,
+.fg input[type="email"]:focus{
+  border-color:rgba(255,255,255,0.3);
+  background:rgba(255,255,255,0.07)}
+.fg input::placeholder{color:var(--muted)}
+
+.half{max-width:320px}
+
+/* radio pill group */
+.pill-group{display:flex;flex-wrap:wrap;gap:8px}
+.pill-group input[type="radio"]{display:none}
+.pill-lbl{
+  padding:7px 16px;border-radius:8px;
+  border:1px solid rgba(255,255,255,0.1);
+  font-size:12px;font-weight:700;
+  color:var(--muted);background:rgba(255,255,255,0.03);
+  cursor:pointer;transition:all .15s;user-select:none;
+  font-family:'Nunito',sans-serif}
+.pill-lbl:hover{border-color:rgba(255,255,255,0.25);color:var(--text)}
+
+/* form actions */
+.form-actions{display:flex;align-items:center;gap:12px;margin-top:8px}
+.submit-btn{
+  padding:12px 30px;color:#fff;border:none;border-radius:9px;
+  font-size:13px;font-weight:700;font-family:'Nunito',sans-serif;
+  cursor:pointer;letter-spacing:.06em;text-transform:uppercase;
+  transition:opacity .2s,transform .15s}
+.submit-btn:hover{opacity:.85;transform:translateY(-2px)}
+.submit-btn:active{transform:translateY(0)}
+.cancel-btn{
+  padding:12px 20px;background:none;
+  border:1px solid rgba(255,255,255,0.1);border-radius:9px;
+  font-size:13px;font-weight:600;font-family:'Nunito',sans-serif;
+  color:var(--muted);cursor:pointer;transition:all .15s}
+.cancel-btn:hover{background:rgba(255,85,85,0.1);border-color:var(--danger);color:var(--danger)}
+
+/* ── FOOTER ── */
+footer{text-align:center;padding:28px;color:var(--muted);font-size:0.78rem;
+  border-top:1px solid var(--border);position:relative;z-index:1}
+footer a{color:inherit;text-decoration:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:640px){
+  nav{padding:0 16px}
+  .hero{padding:24px 16px 20px}
+  .hero-title{font-size:2rem}
+  .hero-emoji{font-size:36px}
+  .main{padding:0 14px}
+  .two-col{grid-template-columns:1fr}
+  .ecard-strip{flex-wrap:wrap}
+  .strip-right{flex-wrap:wrap}
+  .ecard-body{padding:16px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ NAVBAR ═══════════════════════════════════════════════════════════════ -->
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-logo">🎓</div>
+    <div class="nav-college">
+      {{ college }}
+      <span>Events Portal 2025</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link" href="/">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+    <a class="admin-btn" href="/admin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Admin Login
+    </a>
+  </div>
+</nav>
+
+<!-- ═══ FLASH MESSAGES ════════════════════════════════════════════════════════ -->
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-wrap">
+      {% for category, message in messages %}
+        <div class="flash flash-{{ category }}">
+          <span class="flash-icon">
+            {% if category == 'success' %}✅
+            {% elif category == 'duplicate' %}⚠️
+            {% elif category == 'closed' %}🔒
+            {% else %}❌{% endif %}
+          </span>
+          <div class="flash-text">
+            <strong>
+              {% if category == 'success' %}Registration Successful!
+              {% elif category == 'duplicate' %}Already Registered
+              {% elif category == 'closed' %}Registration Closed
+              {% else %}Error{% endif %}
+            </strong>
+            <p>{{ message }}</p>
+          </div>
+          <button onclick="this.parentElement.remove()" class="flash-x">✕</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════════════ -->
+<div class="hero" style="border-bottom:1px solid var(--border)">
+  <div class="hero-inner">
+    <div class="hero-emoji">{{ fest.emoji }}</div>
+    <div>
+      <div class="hero-eyebrow">{{ college }} &mdash; 2025</div>
+      <h1 class="hero-title" style="color:{{ fest.color }}">{{ fest.name }}</h1>
+      <p class="hero-tagline">{{ fest.tagline }}</p>
+      <p class="hero-desc">{{ fest.description }}</p>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ EVENTS ════════════════════════════════════════════════════════════════ -->
+<div class="main">
+  <h2 class="sec-title">Events &amp; Registration</h2>
+
+  {% for event in fest.events %}
+  <div class="ecard {% if not event.is_open %}ecard-dim{% endif %}"
+       style="border-top:3px solid {{ fest.color }}">
+
+    <!-- strip -->
+    <div class="ecard-strip">
+      <div class="strip-num" style="color:{{ fest.color }}">{{ loop.index }}</div>
+      <div class="strip-name" style="color:{{ fest.color }}">{{ event.name }}</div>
+      <div class="strip-right">
+        <span class="prize-chip">🏆 {{ event.prize }}</span>
+        {% if event.is_open %}
+          <span class="badge-open">● OPEN</span>
+        {% else %}
+          <span class="badge-closed">● CLOSED</span>
+        {% endif %}
+      </div>
+    </div>
+
+    <!-- body -->
+    <div class="ecard-body">
+      <p class="ecard-desc">{{ event.description }}</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">📅 {{ event.date_fmt }}</span>
+        <span class="meta-pill">🕐 {{ event.time }}</span>
+        <span class="meta-pill">📍 {{ event.venue }}</span>
+        <span class="meta-pill">⏰ Deadline: {{ event.deadline_fmt }}</span>
+      </div>
+
+      {% if event.is_open %}
+        <div class="reg-status open-status">🟢 Registrations OPEN &nbsp;·&nbsp; Closes {{ event.deadline_fmt }}</div>
+      {% else %}
+        <div class="reg-status closed-status">🔴 Registrations CLOSED &nbsp;·&nbsp; Deadline was {{ event.deadline_fmt }}</div>
+      {% endif %}
+
+      {% if event.is_open %}
+        <button class="reg-btn" style="background:{{ fest.color }};color:#07080d"
+                onclick="toggleForm('frm-{{ event.id }}', this)">
+          📝 Register for {{ event.name }} &nbsp;▼
+        </button>
+
+        <div class="reg-form-box" id="frm-{{ event.id }}">
+          <div class="form-title">Register for {{ event.name }}</div>
+          <form action="/fest/{{ fest_key }}/register/{{ event.id }}" method="POST">
+
+            <div class="two-col">
+              <div class="fg">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Your full name" required>
+              </div>
+              <div class="fg">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="your@email.com" required>
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Roll Number</label>
+              <input type="text" name="rollno" placeholder="e.g. 23J41A67E0" required class="half">
+            </div>
+
+            <div class="fg">
+              <label>Branch / Department</label>
+              <div class="pill-group">
+                {% for b in ['CSE','ECE','EEE','MECH','CIVIL','IT','AIDS','AIML'] %}
+                <input type="radio" name="branch" id="br_{{ event.id }}_{{ b }}" value="{{ b }}" required>
+                <label for="br_{{ event.id }}_{{ b }}" class="pill-lbl"
+                       style="--c:{{ fest.color }}"
+                       onclick="selectPill(this)">{{ b }}</label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="fg">
+              <label>Section</label>
+              <div class="pill-group">
+                {% for s in ['A','B','C','D','E'] %}
+                <input type="radio" name="section" id="sec_{{ event.id }}_{{ s }}" value="Section {{ s }}" required>
+                <label for="sec_{{ event.id }}_{{ s }}" class="pill-lbl"
+                       style="--c:{{ fest.color }}"
+                       onclick="selectPill(this)">Section {{ s }}</label>
+                {% endfor %}
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn" style="background:{{ fest.color }};color:#07080d">
+                ✅ Confirm Registration
+              </button>
+              <button type="button" class="cancel-btn"
+                      onclick="toggleForm('frm-{{ event.id }}', null)">
+                ✕ Cancel
+              </button>
+            </div>
+
+          </form>
+        </div>
+      {% endif %}
+
+    </div><!-- /ecard-body -->
+  </div><!-- /ecard -->
+  {% endfor %}
+
+</div><!-- /main -->
+
+<footer>
+  &copy; 2025 {{ college }} &nbsp;·&nbsp; <a href="/admin">Admin Panel</a>
+</footer>
+
+<script>
+function toggleForm(id, btn) {
+  var box = document.getElementById(id);
+  if (!box) return;
+  var opening = box.style.display === 'none' || box.style.display === '';
+  box.style.display = opening ? 'block' : 'none';
+  if (btn) {
+    btn.textContent = opening
+      ? btn.textContent.replace('▼','▲')
+      : btn.textContent.replace('▲','▼');
+  }
+  if (opening) setTimeout(function(){ box.scrollIntoView({behavior:'smooth',block:'nearest'}); }, 50);
+}
+
+function selectPill(lbl) {
+  var group = lbl.closest('.pill-group');
+  group.querySelectorAll('.pill-lbl').forEach(function(l){ l.style.background=''; l.style.color=''; l.style.borderColor=''; });
+  var c = lbl.style.getPropertyValue('--c') || '#fff';
+  lbl.style.background = c;
+  lbl.style.color = '#07080d';
+  lbl.style.borderColor = c;
+}
+</script>
+
+</body>
+</html>

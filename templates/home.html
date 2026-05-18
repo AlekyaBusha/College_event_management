@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ college }} – College Fests</title>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --tech:#00d4ff; --cult:#ff6b9d; --sport:#ff9500;
+  --dark:#07080d; --card:#0f1018; --border:rgba(255,255,255,0.07);
+  --text:#eef0f8; --muted:#7a7f9a;
+}
+body{background:var(--dark);color:var(--text);font-family:'Nunito',sans-serif;min-height:100vh;overflow-x:hidden}
+
+/* Grid bg */
+body::before{content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.018) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,0.018) 1px,transparent 1px);
+  background-size:50px 50px;pointer-events:none;z-index:0}
+
+/* ── NAVBAR ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:68px;
+  background:rgba(7,8,13,0.85);backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo{width:40px;height:40px;border-radius:10px;
+  background:linear-gradient(135deg,var(--tech),var(--cult));
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem}
+.nav-college{font-family:'Rajdhani',sans-serif;font-size:1.05rem;font-weight:700;
+  color:var(--text);letter-spacing:0.03em;line-height:1.2}
+.nav-college span{display:block;font-size:0.65rem;font-weight:500;
+  color:var(--muted);letter-spacing:0.15em;text-transform:uppercase}
+.nav-links{display:flex;align-items:center;gap:8px}
+.nav-link{display:flex;align-items:center;gap:6px;
+  padding:8px 16px;border-radius:8px;text-decoration:none;
+  font-size:0.85rem;font-weight:600;letter-spacing:0.04em;
+  color:var(--muted);transition:all 0.2s}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,0.05)}
+.nav-link.active{color:var(--text)}
+.nav-link svg{width:16px;height:16px}
+.admin-btn{
+  display:flex;align-items:center;gap:6px;
+  padding:8px 18px;border-radius:8px;
+  background:rgba(255,255,255,0.06);border:1px solid var(--border);
+  color:var(--text);text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:all 0.2s;letter-spacing:0.04em}
+.admin-btn:hover{background:rgba(255,255,255,0.12);border-color:rgba(255,255,255,0.15)}
+
+/* ── HERO ── */
+.hero{position:relative;z-index:1;text-align:center;padding:70px 20px 50px}
+.hero-eyebrow{font-size:0.7rem;letter-spacing:0.45em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:16px}
+.hero h1{font-family:'Rajdhani',sans-serif;font-size:clamp(2.8rem,7vw,5.5rem);
+  font-weight:700;letter-spacing:0.04em;line-height:1;
+  background:linear-gradient(130deg,var(--tech) 0%,var(--cult) 50%,var(--sport) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  background-size:200%;animation:hue 5s ease infinite alternate}
+@keyframes hue{from{background-position:0%}to{background-position:100%}}
+.hero p{color:var(--muted);font-size:1rem;margin-top:14px;font-weight:300;letter-spacing:0.08em}
+
+/* ── CARDS ── */
+.cards{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+  gap:28px;max-width:1100px;margin:0 auto;
+  padding:10px 30px 80px;position:relative;z-index:1}
+
+.fest-card{
+  background:var(--card);border:1px solid var(--border);border-radius:22px;
+  overflow:hidden;text-decoration:none;color:inherit;display:block;
+  transition:transform 0.3s,box-shadow 0.3s;
+  animation:rise 0.55s ease both}
+.fest-card:nth-child(1){animation-delay:.08s}
+.fest-card:nth-child(2){animation-delay:.2s}
+.fest-card:nth-child(3){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.fest-card:hover{transform:translateY(-8px)}
+.fest-card.technical:hover{box-shadow:0 24px 60px rgba(0,212,255,0.15)}
+.fest-card.cultural:hover{box-shadow:0 24px 60px rgba(255,107,157,0.15)}
+.fest-card.sports:hover{box-shadow:0 24px 60px rgba(255,149,0,0.15)}
+
+/* Card top banner */
+.card-banner{height:6px}
+.technical .card-banner{background:linear-gradient(90deg,var(--tech),#0096b3)}
+.cultural .card-banner{background:linear-gradient(90deg,var(--cult),#c23c72)}
+.sports .card-banner{background:linear-gradient(90deg,var(--sport),#c47000)}
+
+.card-inner{padding:26px}
+
+/* Logo row */
+.logo-row{display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.logo-circle{
+  width:60px;height:60px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  flex-shrink:0;transition:transform 0.3s}
+.fest-card:hover .logo-circle{transform:rotate(8deg) scale(1.08)}
+.logo-circle img{width:38px;height:38px;object-fit:contain;border-radius:8px}
+/* .logo-text{} */
+.card-fest-name{font-family:'Rajdhani',sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:0.04em}
+.technical .card-fest-name{color:var(--tech)}
+.cultural .card-fest-name{color:var(--cult)}
+.sports .card-fest-name{color:var(--sport)}
+.card-tagline{font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+
+.card-desc{font-size:0.85rem;color:rgba(238,240,248,0.65);line-height:1.7;margin-bottom:18px}
+
+/* Event count chips */
+.event-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chip{font-size:0.72rem;padding:4px 11px;border-radius:20px;font-weight:600}
+.technical .chip{background:rgba(0,212,255,0.1);color:var(--tech);border:1px solid rgba(0,212,255,0.2)}
+.cultural .chip{background:rgba(255,107,157,0.1);color:var(--cult);border:1px solid rgba(255,107,157,0.2)}
+.sports .chip{background:rgba(255,149,0,0.1);color:var(--sport);border:1px solid rgba(255,149,0,0.2)}
+
+.card-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:16px;border-top:1px solid var(--border)}
+.open-badge{font-size:0.7rem;padding:5px 11px;border-radius:20px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase}
+.badge-open{background:rgba(0,200,100,0.12);color:#00c864;border:1px solid rgba(0,200,100,0.25)}
+.badge-closed{background:rgba(255,50,50,0.12);color:#ff5555;border:1px solid rgba(255,50,50,0.25)}
+.view-btn{font-size:0.8rem;font-weight:700;letter-spacing:0.06em;text-transform:uppercase}
+.technical .view-btn{color:var(--tech)}
+.cultural .view-btn{color:var(--cult)}
+.sports .view-btn{color:var(--sport)}
+
+/* Footer */
+footer{text-align:center;padding:28px;color:var(--muted);font-size:0.78rem;
+  border-top:1px solid var(--border);position:relative;z-index:1}
+footer a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a class="nav-brand" href="/">
+    <div class="nav-logo">🎓</div>
+    <div class="nav-college">
+      {{ college }}
+      <span>Events Portal 2025</span>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a class="nav-link active" href="/">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      Home
+    </a>
+    <a class="admin-btn" href="/admin">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Admin Login
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Malla Reddy Engineering College &mdash; 2025</div>
+  <h1>College Fests</h1>
+  <p>Choose your fest &nbsp;·&nbsp; Register for events &nbsp;·&nbsp; Win prizes</p>
+</div>
+
+<!-- CARDS -->
+<div class="cards">
+  {% for key, fest in fests.items() %}
+  <a href="/fest/{{ key }}" class="fest-card {{ key }}">
+    <div class="card-banner"></div>
+    <div class="card-inner">
+      <div class="logo-row">
+        <div class="logo-circle">
+          {% if fest.logo %}
+          <img src="{{ url_for('static', filename='logos/' + fest.logo) }}"
+               onerror="this.style.display='none';this.nextSibling.style.display='block';"
+               alt="{{ fest.name }}">
+          <span style="display:none">{{ fest.emoji }}</span>
+          {% else %}
+          <span>{{ fest.emoji }}</span>
+          {% endif %}
+        </div>
+        <div class="logo-text">
+          <div class="card-fest-name">{{ fest.name }}</div>
+          <div class="card-tagline">{{ fest.tagline }}</div>
+        </div>
+      </div>
+
+      <p class="card-desc">{{ fest.description[:110] }}...</p>
+
+      <div class="event-chips">
+        {% for ev in fest.events[:4] %}
+        <span class="chip">{{ ev.name }}</span>
+        {% endfor %}
+        {% if fest.events|length > 4 %}
+        <span class="chip">+{{ fest.events|length - 4 }} more</span>
+        {% endif %}
+      </div>
+
+      <div class="card-footer">
+        {% if fest.any_open %}
+        <span class="open-badge badge-open">● Registration Open</span>
+        {% else %}
+        <span class="open-badge badge-closed">✕ Registration Closed</span>
+        {% endif %}
+        <span class="view-btn">View Events →</span>
+      </div>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+
+<footer>
+  &copy; 2025 {{ college }} &nbsp;·&nbsp; <a href="/admin">Admin Panel</a>
+</footer>
+
+</body>
+</html>

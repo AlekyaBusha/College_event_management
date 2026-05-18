@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='uploads/logo.png') }}" alt="College Logo" class="logo">
+            <div>
+                <h1 class="college-name">Malla Reddy Engineering College</h1>
+                <p class="sub-title">Event Registration Portal</p>
+            </div>
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li class="dropdown">
+                <a href="#">Category</a>
+                <div class="dropdown-content">
+                    <a href="/category/Technical">Technical</a>
+                    <a href="/category/Cultural">Cultural</a>
+                    <a href="/category/Sports">Sports</a>
+                </div>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="form-container">
+        <h2>Register for {{ event.name }}</h2>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <p class="message {{ category }}">{{ message }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Roll Number:</label>
+            <input type="text" name="rollno" required>
+
+            <p><strong>Department:</strong></p>
+            <label><input type="radio" name="department" value="CSE" required> CSE</label>
+            <label><input type="radio" name="department" value="ECE"> ECE</label>
+            <label><input type="radio" name="department" value="EEE"> EEE</label>
+            <label><input type="radio" name="department" value="MECH"> MECH</label>
+
+            <br><br>
+
+            <p><strong>Year:</strong></p>
+            <label><input type="radio" name="year" value="1st" required> 1st Year</label>
+            <label><input type="radio" name="year" value="2nd"> 2nd Year</label>
+            <label><input type="radio" name="year" value="3rd"> 3rd Year</label>
+            <label><input type="radio" name="year" value="4th"> 4th Year</label>
+
+            <br><br>
+
+            <p><strong>Section:</strong></p>
+            <label><input type="radio" name="section" value="A" required> A</label>
+            <label><input type="radio" name="section" value="B"> B</label>
+            <label><input type="radio" name="section" value="C"> C</label>
+
+            <br><br>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+</body>
+</html>
